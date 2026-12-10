@@ -1,0 +1,12 @@
+# Never commit real firmware or chip dumps (they hold your MAC, serial and UUID,
+# and vendor images are copyrighted).
+*.bin
+*.BIN
+*.rom
+*.ROM
+*.cap
+*.CAP
+*.read1
+*.read2
+backup-before-write-*
+samples/test/
