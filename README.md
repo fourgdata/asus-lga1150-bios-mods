@@ -11,7 +11,9 @@ Research notes and helper scripts for modifying the BIOS on older **Asus Intel 8
 | CH341A rewrite | Reads, writes and verifies the chip with a programmer, safely | [docs/ch341a.md](docs/ch341a.md) |
 | Custom BIOS (coreboot) | Replaces the Asus firmware with open-source coreboot on supported boards | [docs/coreboot.md](docs/coreboot.md) |
 
-Start with [docs/basics.md](docs/basics.md). It covers the file formats, the flash layout and how to get a modded image onto the board.
+**Check [docs/compatibility.md](docs/compatibility.md) first** to see which mods your board supports and how you can flash it. Not every Asus board allows every mod.
+
+Then read [docs/basics.md](docs/basics.md). It covers the file formats, the flash layout and how to get a modded image onto the board.
 
 ## Status: untested research
 

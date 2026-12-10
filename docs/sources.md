@@ -10,6 +10,7 @@ These guides are compiled from public material. Where a guide and a source disag
 | NVMe mod, UBU, microcode and OROM updates for Aptio IV | [Win-Raid forum](https://winraid.level1techs.com/) (BIOS modding section) |
 | Intel microcode files | [intel/Intel-Linux-Processor-Microcode-Data-Files](https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files) |
 | SPI flash reading and writing | [flashrom](https://www.flashrom.org/) |
+| Official NVMe BIOS versions | Asus BIOS release notes, `asus.com/supportonly/<board>/helpdesk_bios/` |
 | coreboot board support | [coreboot `src/mainboard/asus`](https://github.com/coreboot/coreboot/tree/main/src/mainboard/asus) (each board's `Kconfig` and `board_info.txt`) |
 | Intel flash descriptor layout | Intel PCH datasheets for the 8-series and 9-series (public) |
 | Flashback, EZ Flash and board specifics | Asus product manuals and support pages for each board |

@@ -2,7 +2,7 @@
 
 Out of the box, many Z87/H87/B85/Z97/H97 boards can see an NVMe SSD (on a PCIe adapter or the M.2 slot) but can't **boot** from it, because the firmware has no NVMe driver. This mod adds one.
 
-> First check whether your board got official NVMe support in a later Asus BIOS (several Z97 boards did). If it did, just flash the official update.
+> First check [compatibility.md](compatibility.md): Z97-A/K/P/PRO/DELUXE, H97-PRO and H97M-E got official NVMe support from Asus, so on those boards just flash the official update. 8-series boards (Z87, B85, H81) need this mod.
 
 ## What you need
 
