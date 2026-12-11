@@ -36,7 +36,7 @@ Open the dump in UEFITool and run `scripts/check-image.ps1` on it:
 
 1. Convert the stock image: `scripts/cap-to-bin.ps1 -Path Z97A-XXXX.CAP` gives a clean 8 MB `.bin`.
 2. **Bring your identity over from the dump:**
-   - **MAC address:** copy the GbE region (or just the first 6 bytes of it) from your dump into the clean image at the same offset. You can also read the MAC off the sticker on the LAN port or the box.
+   - **MAC address:** copy the GbE region (or just the first 6 bytes of it) from your dump into the clean image at the same offset. If you only have the MAC (from the sticker on the LAN port or the box), run `scripts/set-mac.ps1`: it writes the MAC and fixes the GbE checksum.
    - **Serial, UUID and DMI:** these live in NVRAM/SMBIOS data in the BIOS region. If your dump's NVRAM still parses, use AMIDEWIN afterwards to write the serial and UUID back from Windows:
      `amidewin64 /SS "<serial>"`, `amidewin64 /SU "<uuid>"`
 3. Leave the **ME region** stock unless you know the dump's ME is healthy. A corrupt ME can cause a 30-minute shutdown or a no-POST.

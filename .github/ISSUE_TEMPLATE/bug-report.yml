@@ -1,0 +1,21 @@
+name: Script bug
+description: A script in scripts/ gives wrong output or crashes
+labels: [bug]
+body:
+  - type: dropdown
+    id: script
+    attributes:
+      label: Script
+      options: [cap-to-bin.ps1, bin-to-cap.ps1, check-image.ps1, ch341a.ps1, microcode-info.ps1, set-mac.ps1, build-coreboot.sh]
+    validations: { required: true }
+  - type: textarea
+    id: command
+    attributes: { label: Command you ran, render: powershell }
+    validations: { required: true }
+  - type: textarea
+    id: output
+    attributes: { label: Output, render: text }
+    validations: { required: true }
+  - type: input
+    id: ps
+    attributes: { label: PowerShell version, placeholder: "5.1 / 7.4" }

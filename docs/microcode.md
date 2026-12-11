@@ -28,6 +28,14 @@ UBU (UEFI BIOS Updater, from Win-Raid) handles Aptio IV images automatically.
 
 ## Checking it worked
 
+Before flashing, check that the modded image holds the new microcode and that its checksum is OK:
+
+```powershell
+.\scripts\microcode-info.ps1 -Path modded.bin
+```
+
+After flashing:
+
 - In Windows, HWiNFO shows the microcode revision on the CPU page.
 - Or in PowerShell (Windows reports the revision in the registry):
 

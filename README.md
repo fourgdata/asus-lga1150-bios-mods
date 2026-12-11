@@ -10,16 +10,19 @@ Research notes and helper scripts for modifying the BIOS on older **Asus Intel 8
 | Fault bypass | Disables dead CPU cores or Hyper-Threading so a damaged CPU still boots | [docs/fault-bypass.md](docs/fault-bypass.md) |
 | CH341A rewrite | Reads, writes and verifies the chip with a programmer, safely | [docs/ch341a.md](docs/ch341a.md) |
 | Custom BIOS (coreboot) | Replaces the Asus firmware with open-source coreboot on supported boards | [docs/coreboot.md](docs/coreboot.md) |
+| Intel ME repair | Fixes boot loops and 30-minute shutdowns caused by a bad ME region | [docs/intel-me.md](docs/intel-me.md) |
 
 **Check [docs/compatibility.md](docs/compatibility.md) first** to see which mods your board supports and how you can flash it. Not every Asus board allows every mod.
 
 Then read [docs/basics.md](docs/basics.md). It covers the file formats, the flash layout and how to get a modded image onto the board.
 
+Stuck? See [docs/troubleshooting.md](docs/troubleshooting.md) and the [FAQ](docs/faq.md).
+
 ## Status: untested research
 
 These guides are put together from public documentation, tool READMEs and community write-ups (see [docs/sources.md](docs/sources.md)). **None of it has been tested on a real 8/9-series Asus board yet.** File names, menu names and offsets can differ between models and BIOS versions, so check everything against your own board.
 
-If you own one of these boards and try a mod, please open an issue or a pull request with what worked and what didn't. Confirmed results go in [boards/](boards/).
+If you own one of these boards and try a mod, please send a board report (see [CONTRIBUTING.md](CONTRIBUTING.md)). Confirmed results go in [boards/](boards/).
 
 ## ⚠️ Read this first
 
@@ -31,7 +34,7 @@ If you own one of these boards and try a mod, please open an issue or a pull req
 
 ```
 docs/      guides for each mod
-scripts/   helpers: CAP <-> BIN, image checks, CH341A read/write, coreboot build
+scripts/   helpers: CAP <-> BIN, image checks, microcode list, MAC fix, CH341A, coreboot
 samples/   fake test images for practising (never flash them)
 microcode/ Intel microcode for 306C3 and 40671 (Intel license)
 boards/    per-board notes: chip, flash method, what has been tested
@@ -45,6 +48,8 @@ boards/    per-board notes: chip, flash method, what has been tested
 | `scripts/cap-to-bin.ps1` | Asus `.CAP` → raw `.bin` for programmers |
 | `scripts/bin-to-cap.ps1` | Raw `.bin` → `.CAP` for USB BIOS Flashback |
 | `scripts/ch341a.ps1` | CH341A read (twice, compared), write (with backup and verify), verify |
+| `scripts/microcode-info.ps1` | Lists microcode in a file or BIOS image: CPUID, revision, date, checksum |
+| `scripts/set-mac.ps1` | Writes your MAC into the GbE region and fixes its checksum |
 | `scripts/build-coreboot.sh` | Builds coreboot for a supported board, using regions from your own dump (Linux/WSL) |
 
 Practise first with the fake images in [samples/](samples/).
