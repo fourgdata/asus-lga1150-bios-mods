@@ -16,4 +16,8 @@ These guides are compiled from public material. Where a guide and a source disag
 | Intel ME tools and firmware | Win-Raid forum, Intel ME thread; [me_cleaner](https://github.com/corna/me_cleaner) |
 | Microcode header layout | Intel SDM vol. 3, "Microcode Update Facilities" |
 | GbE NVM checksum (0xBABA) | Intel Ethernet controller datasheets (I217/I218) |
+| NVMe module choice, MMTool, pad-file check | Win-Raid: "[HowTo] Get full NVMe Support for all Systems with an AMI UEFI BIOS" ([#30901](https://winraid.level1techs.com/t/30901)) |
+| Flashback procedure, AFU `/GAN` | Win-Raid: "[Guide] How to flash a modded AMI UEFI BIOS" ([#30627](https://winraid.level1techs.com/t/30627)) |
+| NVMe boot without a BIOS mod | Win-Raid: "[Guide] NVMe-boot w/o modding the BIOS (Clover-EFI method)" ([#31665](https://winraid.level1techs.com/t/31665)) |
+| Community board reports | Win-Raid offer threads [#33420](https://winraid.level1techs.com/t/33420), [#33393](https://winraid.level1techs.com/t/33393), [#32419](https://winraid.level1techs.com/t/32419), [#33032](https://winraid.level1techs.com/t/33032), [#33357](https://winraid.level1techs.com/t/33357) |
 | Flashback, EZ Flash and board specifics | Asus product manuals and support pages for each board |

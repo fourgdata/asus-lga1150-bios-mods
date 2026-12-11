@@ -22,7 +22,7 @@ Stuck? See [docs/troubleshooting.md](docs/troubleshooting.md) and the [FAQ](docs
 
 ## Status: untested research
 
-These guides are put together from public documentation, tool READMEs and community write-ups (see [docs/sources.md](docs/sources.md)). **None of it has been tested on a real 8/9-series Asus board yet.** File names, menu names and offsets can differ between models and BIOS versions, so check everything against your own board.
+These guides are put together from public documentation, tool READMEs and community write-ups (see [docs/sources.md](docs/sources.md)). **None of it has been tested on a real board by this repo yet.** Win-Raid users report the NVMe mod working on the Z87-A, Z87-PLUS, Z87-PRO, Z87-DELUXE and Maximus VI Hero ([details](docs/compatibility.md#community-reports)). File names, menu names and offsets can differ between models and BIOS versions, so check everything against your own board.
 
 If you own one of these boards and try a mod, please send a board report (see [CONTRIBUTING.md](CONTRIBUTING.md)). Confirmed results go in [boards/](boards/).
 

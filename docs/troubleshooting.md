@@ -12,7 +12,9 @@ Find the symptom, then follow the link. Before any fix, make two dumps of the ch
 | Onboard LAN gone, or MAC is `88:88:88:88:87:88` | GbE region from the vendor image, not your board | `set-mac.ps1` with the MAC from the sticker ([recovery.md](recovery.md)) |
 | Windows activation lost, serial shows "System Serial Number" | DMI data not copied | AMIDEWIN, see [recovery.md](recovery.md) |
 | EZ Flash says "not a proper BIOS" | Modded image, signature check | Use Flashback or CH341A ([compatibility.md](compatibility.md)) |
-| Flashback light blinks then stays on | Wrong file name or USB stick format | FAT32 stick, file renamed as the manual says (e.g. `Z97A.CAP`), use the Flashback USB port |
+| Flashback light blinks then stays on | Wrong file name, USB stick format, or a stick Flashback doesn't like | FAT32 stick, file renamed with BIOS Renamer, Flashback USB port. If it still fails, **try another stick**: small USB 2.0 sticks work best ([basics.md](basics.md#usb-bios-flashback-step-by-step)) |
+| AFU refuses the modded file ("secure flash" error) | Capsule still on, or wrong AFU version | Strip the capsule (`cap-to-bin.ps1`), use AFU 3.05.04 with `/GAN` ([basics.md](basics.md#afu-with-gan-boards-without-flashback)) |
+| XMP / RAM overclock won't stick after a mod | Reported on a modded Maximus VI Hero BIOS | Rebuild the mod from the stock BIOS with only the NVMe file added |
 
 ## NVMe
 

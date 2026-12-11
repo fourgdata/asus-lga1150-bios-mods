@@ -46,8 +46,38 @@ Do one of these before flashing anything:
 |---|---|---|
 | EZ Flash (in BIOS) | Usually **no** | Checks the Asus capsule signature |
 | USB BIOS Flashback | **Yes** | Only on boards with a Flashback button. Rename the `.CAP` to the name in your manual (BIOSRenamer does this), put it on a FAT32 USB stick and use the Flashback port. |
-| AFUWIN / FPT | Sometimes | Often blocked by BIOS lock on Asus boards |
+| AFU v3.05.04 with `/GAN` | **Usually yes** | The way in for boards without Flashback. See below. |
+| Intel FPT | Sometimes | Often blocked by the BIOS lock on Asus boards |
 | CH341A programmer | **Yes** | Always works; it writes a raw `.BIN` directly to the chip |
+
+### USB BIOS Flashback, step by step
+
+From Asus's manuals and Win-Raid's [flashing guide](https://winraid.level1techs.com/t/30627):
+
+1. Rename the modded `.CAP` with Asus's **BIOS Renamer** tool (from your board's download page) or UBU.
+2. Copy it to a **small, freshly FAT32-formatted USB 2.0 stick** with nothing else on it.
+3. Plug it into the **Flashback USB port** (marked on the back panel and in the manual).
+4. Shut down, but leave the PSU switched on.
+5. Hold the Flashback button until the LED blinks (3-4 blinks), then let go.
+6. Wait until the LED **stops blinking and goes off**. That means it's done.
+
+If the LED blinks a few times and then **stays on solid**, the flash didn't start. Flashback is very picky about USB sticks: try another one, preferably a small and old USB 2.0 stick.
+
+### AFU with /GAN (boards without Flashback)
+
+AMI's AFU tools for Aptio IV, version **3.05.04**, are the last ones that support the `/GAN` switch, which lets a modded image through (newer versions don't). Per Win-Raid's [flashing guide](https://winraid.level1techs.com/t/30627):
+
+1. Flash the **untouched stock** `.CAP` first, from an admin Command Prompt:
+   ```
+   afuwinx64.exe Z87A-ASUS-2103.CAP
+   ```
+2. Remove the capsule header from the modded file and save it as `.ROM`: `.\scripts\cap-to-bin.ps1 -Path modded.CAP -OutFile modded.ROM` (or UEFITool: right-click "AMI Aptio capsule" > "Extract body...").
+3. Flash the modded `.ROM`:
+   ```
+   afuwinx64.exe modded.ROM /GAN
+   ```
+
+AFU writes from inside Windows, which is the riskiest place to flash from. Have a CH341A ready: on the Z87-A, one user bricked the board flashing a modded BIOS from Windows and needed a programmer to recover.
 
 ## Golden rules
 
