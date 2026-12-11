@@ -14,7 +14,7 @@ A board is only marked **tested** in [docs/compatibility.md](docs/compatibility.
 ## Scripts and docs
 
 - Scripts must run in Windows PowerShell 5.1, with no extra modules.
-- Test script changes on the sample images: `samples\make-samples.ps1 -Dir samples\test`.
+- Run `tests\run-tests.ps1` before sending script changes. All tests must pass. Add a test for new behaviour.
 - Docs: short sentences, and a source for every board-specific claim.
 
 ## Never commit

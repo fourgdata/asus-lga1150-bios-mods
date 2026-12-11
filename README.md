@@ -16,6 +16,8 @@ Research notes and helper scripts for modifying the BIOS on older **Asus Intel 8
 
 Then read [docs/basics.md](docs/basics.md). It covers the file formats, the flash layout and how to get a modded image onto the board.
 
+Want to know what the bytes mean? [docs/binary-layout.md](docs/binary-layout.md) maps the chip down to each field.
+
 Stuck? See [docs/troubleshooting.md](docs/troubleshooting.md) and the [FAQ](docs/faq.md).
 
 ## Status: untested research
@@ -38,6 +40,7 @@ scripts/   helpers: CAP <-> BIN, image checks, microcode list, MAC fix, CH341A, 
 samples/   fake test images for practising (never flash them)
 microcode/ Intel microcode for 306C3 and 40671 (Intel license)
 boards/    per-board notes: chip, flash method, what has been tested
+tests/     test suite: builds the samples and checks every script
 ```
 
 ## Scripts
@@ -50,9 +53,11 @@ boards/    per-board notes: chip, flash method, what has been tested
 | `scripts/ch341a.ps1` | CH341A read (twice, compared), write (with backup and verify), verify |
 | `scripts/microcode-info.ps1` | Lists microcode in a file or BIOS image: CPUID, revision, date, checksum |
 | `scripts/set-mac.ps1` | Writes your MAC into the GbE region and fixes its checksum |
+| `scripts/descriptor-info.ps1` | Decodes the flash descriptor: regions, SPI clocks, access rights, lock status, straps |
+| `scripts/fv-list.ps1` | Walks the UEFI volumes and lists every FFS file with GUID, name and checksum status |
 | `scripts/build-coreboot.sh` | Builds coreboot for a supported board, using regions from your own dump (Linux/WSL) |
 
-Practise first with the fake images in [samples/](samples/).
+Practise first with the fake images in [samples/](samples/). Run all tests with `powershell -ExecutionPolicy Bypass -File tests\run-tests.ps1` (30 checks).
 
 ## Boards
 
