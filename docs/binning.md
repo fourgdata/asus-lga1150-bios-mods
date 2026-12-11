@@ -17,6 +17,8 @@ This mod does the same thing after the fact, for a CPU that got damaged later. Y
 | Reversible | No | Yes: set the options back, or clear CMOS |
 | Which units | Any defective ones | Only what the BIOS offers: a core count and Hyper-Threading |
 
+This page is the manual way. To have the board test the cores and bin the CPU by itself at every boot, see [auto-binning.md](auto-binning.md) (untested code).
+
 ## How it works
 
 A CPU with a damaged core often won't POST, or it crashes under load. On Haswell and Broadwell the firmware can tell the CPU to bring up fewer cores, or to turn off Hyper-Threading, before the OS starts. If the dead part is one the firmware leaves off, the system boots on the cores that still work.

@@ -8,6 +8,7 @@ Research notes and helper scripts for modifying the BIOS on older **Asus Intel 8
 | Microcode updates | Updates CPU microcode for Haswell, Haswell Refresh, Devil's Canyon, Broadwell and Xeon E3 v3 | [docs/microcode.md](docs/microcode.md) |
 | Recovery | Rebuilds a dead or corrupt BIOS from a dump or a vendor image, and keeps your MAC, serial and UUID | [docs/recovery.md](docs/recovery.md) |
 | Binning | Like factory CPU binning: runs a damaged CPU on its working cores by switching off the bad cores or Hyper-Threading | [docs/binning.md](docs/binning.md) |
+| Auto-binning | A UEFI driver that tests every core at boot and bins the CPU by itself (untested code) | [docs/auto-binning.md](docs/auto-binning.md) |
 | CH341A rewrite | Reads, writes and verifies the chip with a programmer, safely | [docs/ch341a.md](docs/ch341a.md) |
 | Custom BIOS (coreboot) | Replaces the Asus firmware with open-source coreboot on supported boards | [docs/coreboot.md](docs/coreboot.md) |
 | Intel ME repair | Fixes boot loops and 30-minute shutdowns caused by a bad ME region | [docs/intel-me.md](docs/intel-me.md) |
@@ -40,6 +41,7 @@ scripts/   helpers: CAP <-> BIN, image checks, microcode list, MAC fix, CH341A, 
 samples/   fake test images for practising (never flash them)
 microcode/ Intel microcode for 306C3 and 40671 (Intel license)
 boards/    per-board notes: chip, flash method, what has been tested
+firmware/  AutoBin UEFI driver source (EDK2)
 tests/     test suite: builds the samples and checks every script
 ```
 
@@ -55,9 +57,12 @@ tests/     test suite: builds the samples and checks every script
 | `scripts/set-mac.ps1` | Writes your MAC into the GbE region and fixes its checksum |
 | `scripts/descriptor-info.ps1` | Decodes the flash descriptor: regions, SPI clocks, access rights, lock status, straps |
 | `scripts/fv-list.ps1` | Walks the UEFI volumes and lists every FFS file with GUID, name and checksum status |
+| `scripts/autobin-config.ps1` | Sets the board offsets and mode inside the AutoBin driver |
+| `scripts/make-ffs.ps1` | Wraps a UEFI driver (.efi) into an FFS file for UEFITool / MMTool |
+| `scripts/autobin-log.ps1` | Reads what AutoBin found on the last boot, from Windows |
 | `scripts/build-coreboot.sh` | Builds coreboot for a supported board, using regions from your own dump (Linux/WSL) |
 
-Practise first with the fake images in [samples/](samples/). Run all tests with `powershell -ExecutionPolicy Bypass -File tests\run-tests.ps1` (30 checks).
+Practise first with the fake images in [samples/](samples/). Run all tests with `powershell -ExecutionPolicy Bypass -File tests\run-tests.ps1` (44 checks).
 
 ## Boards
 

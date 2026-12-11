@@ -1,0 +1,40 @@
+## @file
+#  AutoBin as a UEFI Shell app, to run from a USB stick without modding the BIOS.
+#  UNTESTED: not built yet, see docs/auto-binning.md.
+#  SPDX-License-Identifier: MIT
+##
+
+[Defines]
+  INF_VERSION    = 0x00010005
+  BASE_NAME      = AutoBinApp
+  FILE_GUID      = FA8E9A2D-AE77-462B-9A60-6F17AB573E00
+  MODULE_TYPE    = UEFI_APPLICATION
+  VERSION_STRING = 0.1
+  ENTRY_POINT    = AutoBinAppEntry
+
+[Sources]
+  AutoBin.c
+  AutoBin.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AutoBinPkg/AutoBinPkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+
+[Protocols]
+  gEfiMpServiceProtocolGuid          ## CONSUMES
+
+[Guids]
+  gAutoBinVariableGuid               ## PRODUCES ## Variable:L"AutoBin"
+
+[BuildOptions]
+  GCC:*_*_*_CC_FLAGS  = -DAUTOBIN_APP
+  MSFT:*_*_*_CC_FLAGS = /DAUTOBIN_APP

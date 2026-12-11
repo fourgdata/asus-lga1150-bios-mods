@@ -3,3 +3,8 @@
 *.ps1 text eol=crlf
 microcode/06-* binary
 *.zip binary
+*.c   text eol=crlf
+*.h   text eol=crlf
+*.inf text eol=crlf
+*.dec text eol=crlf
+*.dsc text eol=crlf

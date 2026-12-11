@@ -1,0 +1,38 @@
+## @file
+#  AutoBin as a DXE driver, to insert into the BIOS (scripts/make-ffs.ps1 wraps it).
+#  UNTESTED: not built yet, see docs/auto-binning.md.
+#  SPDX-License-Identifier: MIT
+##
+
+[Defines]
+  INF_VERSION    = 0x00010005
+  BASE_NAME      = AutoBinDxe
+  FILE_GUID      = 50D0008A-6471-478D-8F6A-C738EB665715
+  MODULE_TYPE    = DXE_DRIVER
+  VERSION_STRING = 0.1
+  ENTRY_POINT    = AutoBinDxeEntry
+
+[Sources]
+  AutoBin.c
+  AutoBin.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AutoBinPkg/AutoBinPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+
+[Protocols]
+  gEfiMpServiceProtocolGuid          ## CONSUMES
+
+[Guids]
+  gAutoBinVariableGuid               ## PRODUCES ## Variable:L"AutoBin"
+
+[Depex]
+  gEfiMpServiceProtocolGuid AND gEfiVariableArchProtocolGuid AND gEfiVariableWriteArchProtocolGuid
