@@ -2,7 +2,11 @@
 
 ## Why "binning"
 
-GPU and CPU makers test every chip that comes off the wafer. When some units on a die are defective (shader clusters on a GPU, cores on a CPU), they switch those units off and sell the chip as a lower model. That's binning: an RTX card with fewer active SMs, or a 4-core CPU sold as a 2-core, is often the same silicon with the bad parts turned off.
+Chip makers test every CPU that comes off the wafer and sort ("bin") them by what works. Parts that fail or don't make the cut get switched off, and the chip is sold as a lower model.
+
+The CPUs these boards run are a good example: a Haswell **Core i5** quad-core is the same die as a **Core i7**, with Hyper-Threading and part of the L3 cache switched off at the factory. Many dual-core Pentiums and Celerons are cut down further.
+
+(GPU makers do the same: lower cards are often the same die as higher ones, with some shader units turned off.)
 
 This mod does the same thing after the fact, for a CPU that got damaged later. You "bin" it yourself: switch off the bad core or the second thread of each core, and keep using it as a lower-tier part.
 

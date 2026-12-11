@@ -7,7 +7,7 @@ Research notes and helper scripts for modifying the BIOS on older **Asus Intel 8
 | NVMe boot | Adds an NVMe driver so the board can boot Windows from an NVMe SSD | [docs/nvme-boot.md](docs/nvme-boot.md) |
 | Microcode updates | Updates CPU microcode for Haswell, Haswell Refresh, Devil's Canyon, Broadwell and Xeon E3 v3 | [docs/microcode.md](docs/microcode.md) |
 | Recovery | Rebuilds a dead or corrupt BIOS from a dump or a vendor image, and keeps your MAC, serial and UUID | [docs/recovery.md](docs/recovery.md) |
-| Binning | Like GPU binning: runs a damaged CPU on its working cores by switching off the bad cores or Hyper-Threading | [docs/binning.md](docs/binning.md) |
+| Binning | Like factory CPU binning: runs a damaged CPU on its working cores by switching off the bad cores or Hyper-Threading | [docs/binning.md](docs/binning.md) |
 | CH341A rewrite | Reads, writes and verifies the chip with a programmer, safely | [docs/ch341a.md](docs/ch341a.md) |
 | Custom BIOS (coreboot) | Replaces the Asus firmware with open-source coreboot on supported boards | [docs/coreboot.md](docs/coreboot.md) |
 | Intel ME repair | Fixes boot loops and 30-minute shutdowns caused by a bad ME region | [docs/intel-me.md](docs/intel-me.md) |
