@@ -18,7 +18,7 @@ Not every Asus board allows every mod. Two things decide it: **can the board run
 
 ✅ = supported (source checked) · 👥 = reported working by other users (not tested by this repo) · ➖ = not needed · ❌ = not possible · ❔ = unknown (check your manual / report it)
 
-| Board | Official NVMe BIOS¹ | NVMe mod | Microcode | Fault bypass | coreboot² |
+| Board | Official NVMe BIOS¹ | NVMe mod | Microcode | Binning | coreboot² |
 |---|---|---|---|---|---|
 | **Z97-A** | ✅ 2205 | ➖ use official | ✅ | ✅ | ❌ |
 | **Z97-K** | ✅ 2603 | ➖ use official | ✅ | ✅ | ❌ |
@@ -45,7 +45,7 @@ Not every Asus board allows every mod. Two things decide it: **can the board run
 ¹ Asus BIOS release notes list "Support NVMe" from that version. The notes don't say "boot", so confirm it boots before relying on it. Source: each board's BIOS page on asus.com (`supportonly/<board>/helpdesk_bios`), checked December 2026.
 ² From the coreboot source tree (`src/mainboard/asus`), checked December 2026. According to coreboot, every coreboot-supported board above has a **socketed** BIOS chip.
 
-Microcode and fault bypass are marked ✅ for all boards because they only touch parts every Aptio IV image has (the microcode file and the Setup variable). **Getting the image onto the chip** still depends on the flash methods table above.
+Microcode and binning are marked ✅ for all boards because they only touch parts every Aptio IV image has (the microcode file and the Setup variable). **Getting the image onto the chip** still depends on the flash methods table above.
 
 ## Community reports
 

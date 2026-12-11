@@ -18,7 +18,7 @@ body:
     attributes:
       label: Mod
       multiple: true
-      options: [NVMe boot, Microcode, Recovery, Fault bypass, Intel ME, coreboot]
+      options: [NVMe boot, Microcode, Recovery, Binning, Intel ME, coreboot]
     validations: { required: true }
   - type: dropdown
     id: flash

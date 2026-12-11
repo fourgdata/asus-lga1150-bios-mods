@@ -15,7 +15,7 @@
 | NVMe boot | ✅ / ❌ / not tried | |
 | Microcode | ✅ / ❌ / not tried | revisions before → after |
 | Recovery | ✅ / ❌ / not tried | |
-| Fault bypass | ✅ / ❌ / not tried | `VarOffset` values found |
+| Binning | ✅ / ❌ / not tried | `VarOffset` values found |
 
 ## Setup variable offsets (BIOS ____)
 

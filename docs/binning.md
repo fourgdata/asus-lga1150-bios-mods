@@ -1,4 +1,19 @@
-# Fault bypass: disabling dead CPU cores or threads
+# Binning: running a damaged CPU on its working cores
+
+## Why "binning"
+
+GPU and CPU makers test every chip that comes off the wafer. When some units on a die are defective (shader clusters on a GPU, cores on a CPU), they switch those units off and sell the chip as a lower model. That's binning: an RTX card with fewer active SMs, or a 4-core CPU sold as a 2-core, is often the same silicon with the bad parts turned off.
+
+This mod does the same thing after the fact, for a CPU that got damaged later. You "bin" it yourself: switch off the bad core or the second thread of each core, and keep using it as a lower-tier part.
+
+| | Factory binning | This mod |
+|---|---|---|
+| Who does it | Chip maker, before sale | You, in the BIOS |
+| How units are turned off | Permanent fuses on the die | BIOS settings, applied at every boot |
+| Reversible | No | Yes: set the options back, or clear CMOS |
+| Which units | Any defective ones | Only what the BIOS offers: a core count and Hyper-Threading |
+
+## How it works
 
 A CPU with a damaged core often won't POST, or it crashes under load. On Haswell and Broadwell the firmware can tell the CPU to bring up fewer cores, or to turn off Hyper-Threading, before the OS starts. If the dead part is one the firmware leaves off, the system boots on the cores that still work.
 
